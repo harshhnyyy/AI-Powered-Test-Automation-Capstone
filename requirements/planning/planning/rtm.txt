@@ -1,0 +1,41 @@
+================================================================================
+REQUIREMENT TRACEABILITY MATRIX (RTM) – Multi‑City Flight Booking
+================================================================================
+
+Req.ID | Requirement Description                                       | Test Scenario(s)                                                          | Priority
+-------|-------------------------------------------------------------|---------------------------------------------------------------------------|----------
+R1     | Multi‑City tab is visible and clickable                      | 1. Verify "Multi‑City" tab exists and is clickable                        | High
+R2     | Add up to 3 route segments                                   | 2. Add 3 valid routes (Origin, Destination, Future Date)                  | High
+       |                                                             | 3. Try to add a 4th route – should be blocked                            | Medium
+       |                                                             | 4. Add only 1 route – search should work                                  | Low
+R3     | Dates must be future (at least 15/20/30 days ahead)          | 5. Enter a past date – show error                                         | High
+       |                                                             | 6. Enter today's date – should be accepted? (boundary)                   | Medium
+       |                                                             | 7. Enter date 30 days ahead – valid                                       | High
+R4     | All route fields populate correctly                         | 8. After entering route, verify origin, destination, date are displayed   | High
+R5     | "Search" button triggers search                              | 9. Click Search with valid routes – results load                         | High
+R6     | Passenger selection: 2 Adults, 1 Child with valid age       | 10. Select 2 Adults, 1 Child (age 5) – search works                      | High
+       |                                                             | 11. Select 0 Adults – should show error                                   | Medium
+       |                                                             | 12. Select 1 Adult, 3 Children – check age limits                        | Medium
+R7     | Travel class options available                               | 13. Select Economy, Business, First – each works                         | Medium
+R8     | Search results load within 10 seconds                        | 14. Measure load time – should be <10 sec                                | High
+R9     | Route summary header appears                                 | 15. After search, verify header shows route details                      | High
+R10    | Filters: flight type, airlines, departure time               | 16. Apply airline filter – results update                                 | High
+       |                                                             | 17. Apply departure time slot filter (morning/afternoon)                 | High
+       |                                                             | 18. Combine multiple filters – verify chips show active count            | Medium
+R11    | Sort by price / duration                                     | 19. Sort by price – list reorders correctly                               | High
+       |                                                             | 20. Sort by duration – list reorders correctly                           | High
+R12    | Extract first 3 flight details (airline, number, times, etc.)| 21. Retrieve details of first 3 flights – store in structured format     | High
+R13    | Book flight – mandatory traveller details                   | 22. Fill name, age, gender, passport – proceed                           | High
+       |                                                             | 23. Leave email empty – validation error                                  | Medium
+       |                                                             | 24. Enter invalid phone number – error                                    | Medium
+R14    | Seat map renders for each leg                                | 25. On seat selection page, verify seat map appears for each leg         | High
+       |                                                             | 26. Select a window seat – highlight and capture seat number & price     | High
+R15    | Add extra baggage and meal preferences                       | 27. Add baggage weight for a leg – charge displays                       | High
+       |                                                             | 28. Select meal preference (veg, non‑veg, etc.) – add‑on summary shows   | Medium
+R16    | Add travel insurance and GST details                         | 29. Choose an insurance plan – summary updates                           | Medium
+       |                                                             | 30. Enter business GST details – validate GSTIN format (15 chars)        | High
+R17    | Booking summary with all line items and grand total         | 31. Verify base fare, seat charges, baggage, meal, insurance, taxes      | High
+       |                                                             | 32. Compare sum of line items to grand total – tolerance <2%             | High
+R18    | Payment gateway loads with options                           | 33. Proceed to payment – verify options (credit card, UPI, etc.) appear | High
+
+Total scenarios: 33 (exceeds the required 20)

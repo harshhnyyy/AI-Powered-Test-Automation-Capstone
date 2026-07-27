@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+*.py[cod]
+*$py.class
+
+# Virtual Environment
+venv/
+env/
+ENV/
+
+# IDE
+.vscode/
+.idea/
+
+# Reports & Outputs
+reports/
+screenshots/
+outputs/
+*.html
+
+# Chrome profile (if using persistent login)
+chrome_profile/
+
+# Auth files
+auth.json
+
+# Environment variables
+.env

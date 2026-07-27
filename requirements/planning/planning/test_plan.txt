@@ -1,0 +1,70 @@
+================================================================================
+TEST PLAN – Multi‑City Flight Booking with Ancillary Services
+Project: AI-Powered Test Automation Capstone
+Version: 1.0
+Date: 2026-07-27
+================================================================================
+
+1. INTRODUCTION
+---------------
+This test plan describes the strategy, scope, resources, and schedule for testing the MakeMyTrip multi‑city flight booking feature, including ancillary services (seats, baggage, meals, insurance).
+
+2. SCOPE
+--------
+- In‑scope:
+  - Multi‑city search (up to 3 routes)
+  - Passenger selection (Adults, Children, Infants) and travel class
+  - Filtering and sorting of search results
+  - Flight selection and booking (traveller details, seat selection, add‑ons)
+  - Booking summary and payment gateway (UI verification only)
+- Out‑of‑scope:
+  - Actual payment processing
+  - Backend API testing (unless we add later)
+  - Performance / load testing
+
+3. TEST OBJECTIVES
+------------------
+- Validate that all functional requirements (R1–R18) work as expected.
+- Ensure negative scenarios (invalid inputs) are handled gracefully.
+- Verify the accuracy of the booking summary totals.
+- Produce clear, reproducible test reports.
+
+4. TEST STRATEGY
+----------------
+- Manual test cases will be executed first to understand the flow.
+- Automation will be built using Playwright (Python) with Page Object Model.
+- Test data will be stored in CSV files and read by the automation.
+- Reports will be generated using pytest‑html.
+
+5. RESOURCES
+------------
+- Testing Environment: Local machine with Windows (or any OS) + VS Code
+- Tools: Python 3, Playwright, pytest, pandas, openpyxl
+- Test Data: CSV files (routes, passengers, baggage, meals, insurance)
+
+
+6. ESTIMATION
+-------------
+Based on the 33 test scenarios:
+- Manual test design: 2 hours
+- Automation framework setup: 2 hours
+- Script development (33 scenarios): ~6 hours (approx 10 min per scenario)
+- Test execution and debugging: 2 hours
+- Reporting and review: 1 hour
+
+7. SCHEDULE (TENTATIVE)
+-----------------------
+- Phase 1 (Requirements) – Completed
+- Phase 2 (Planning) – Today
+- Phase 3 (Test Design) – Today
+- Phase 4 (Framework Development) – Tomorrow
+- Phase 5 (Execution) – Day after
+- Phase 6 (Chatbot & Agentic AI) – Day after (mock implementation)
+
+8. RISKS AND MITIGATIONS
+------------------------
+- Risk: MakeMyTrip UI changes frequently.
+  Mitigation: Use robust locators (data‑testid if available, else relative XPath).
+- Risk: Time constraint.
+  Mitigation: Prioritise high‑priority scenarios first.
+

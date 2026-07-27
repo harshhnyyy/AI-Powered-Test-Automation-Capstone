@@ -1,0 +1,82 @@
+============================================================
+REQUIREMENT DOCUMENT: Multi‑City Flight Booking with Ancillaries
+============================================================
+
+1. USER STORIES
+----------------
+Story 1: As a traveller, I want to search for multi‑city flights (up to 3 routes) so that I can book a complex itinerary in one go.
+    Acceptance criteria:
+    - The "Multi‑City" tab is visible and clickable on the homepage.
+    - I can add up to 3 route segments (Origin, Destination, Departure Date).
+    - Dates must be future dates (at least 15, 20, 30 days ahead as per test plan).
+    - All route fields populate correctly after entering data.
+    - A "Search" button triggers the flight search.
+
+Story 2: As a traveller, I want to select the number of passengers (Adults, Children, Infants) and travel class, so that I get appropriate flight options.
+    Acceptance criteria:
+    - I can choose 2 Adults and 1 Child (with valid age) as per test scenario.
+    - Travel class options (Economy, Business, First) are available.
+    - Search results load within 10 seconds and show a route summary header.
+
+Story 3: As a traveller, I want to filter and sort flight results so that I can find the best option quickly.
+    Acceptance criteria:
+    - Filters: Flight type (Direct, 1-stop, etc.), preferred airlines, departure time slots.
+    - Filter chips show active count.
+    - Sorting by price and duration refreshes the list asynchronously.
+
+Story 4: As a traveller, I want to view detailed flight information for the first 3 flights, so that I can compare them.
+    Acceptance criteria:
+    - For each flight, the system displays: airline name, flight number, departure/arrival times, duration, price.
+    - Data is structured leg‑wise (Leg 1, Leg 2, Leg 3).
+
+Story 5: As a traveller, I want to book a flight by providing traveller details, so that I can proceed to seat selection.
+    Acceptance criteria:
+    - Mandatory fields: name, age, gender, passport (for international).
+    - Email and phone are validated (format checks).
+    - Option to add frequent flyer number.
+
+Story 6: As a traveller, I want to select seats for each leg and see seat map, so that I can choose preferred seats.
+    Acceptance criteria:
+    - Seat map renders for all legs.
+    - I can select available seats (window/aisle/middle).
+    - Selected seats highlight and show individual prices.
+    - Seat numbers and prices are captured.
+
+Story 7: As a traveller, I want to add extra baggage and meal preferences per leg, so that I can personalise my trip.
+    Acceptance criteria:
+    - Baggage weight options are available; charges display per leg.
+    - Meal preferences (veg, non‑veg, Jain, kids meal, diabetic) are offered.
+    - Add‑on summary is captured.
+
+Story 8: As a traveller, I want to add travel insurance and GST details (if business booking), so that I can complete my purchase.
+    Acceptance criteria:
+    - Insurance plans (Basic, Premium, Family) are selectable.
+    - GST fields appear for business bookings; they validate company name and GSTIN format.
+
+Story 9: As a traveller, I want to review the booking summary before payment, so that I can verify all charges.
+    Acceptance criteria:
+    - Summary shows: base fare, seat charges, baggage fees, meal charges, insurance, convenience fee, taxes.
+    - All line items display amounts.
+    - Grand total is calculated and matches sum of charges (with <2% tolerance for rounding).
+
+Story 10: As a traveller, I want to proceed to payment and see payment options, so that I can finalise the booking.
+    Acceptance criteria:
+    - Payment gateway loads with options (credit card, UPI, etc.).
+    - Payment successful flow ends with confirmation (though we may not execute actual payment in automation).
+
+2. NON‑FUNCTIONAL REQUIREMENTS
+--------------------------------
+- Performance: Search results must load within 10 seconds.
+- Usability: All filters and buttons must be responsive and intuitive.
+- Reliability: The system should handle invalid inputs gracefully (e.g., invalid city, past dates, zero adults).
+- Maintainability: The test automation framework must be modular and use Page Object Model.
+- AI Integration: The testing assistant must be able to interpret this document and generate test artifacts.
+
+3. BUSINESS RULES
+------------------
+- Maximum 3 routes in multi‑city search.
+- Departure date must be at least 1 day in future (but test uses 15, 20, 30 days ahead).
+- Adults count cannot be zero.
+- Child age must be between 2 and 12 years (or as defined by the airline).
+- Infant count must be less than or equal to adult count.
+- GSTIN format: 15 characters alphanumeric (e.g., 22AAAAA0000A1Z5).
